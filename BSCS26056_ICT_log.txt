@@ -1,0 +1,88 @@
+ICT LAB 13 - WORK LOG
+Roll No.: bscs26056
+
+Task 1: Create GitHub repository
+What I did: Created a GitHub repository for the ICT project and added a README file.
+Settings: Repository: bscs26056_ICT_project.
+Problems and fixes: None.
+Result: Repository created.
+
+Task 2: Create API keys file
+What I did: Created a local text file to keep the API keys for the services used in the lab.
+Settings: api_keys.txt.
+Problems and fixes: None.
+Result: API details were kept ready for the notebook.
+
+Task 3: Set up Groq
+What I did: Created a Groq account and generated an API key for the chatbot.
+Settings: Service: Groq.
+Problems and fixes: None.
+Result: Groq was connected to the notebook.
+
+Task 4: Set up Pinecone
+What I did: Created a Pinecone account and generated an API key to store and search the PDF chunks.
+Settings: Dimension=1024
+Problems and fixes: None.
+Result: Pinecone was ready to store the embeddings.
+
+Task 5: Set up Cloudflare
+What I did: Created a Cloudflare account and got the Account ID and API token for Workers AI.
+Settings: Model=@cf/baai/bge-large-en-v1.5; dimension=1024.
+Problems and fixes: The API limit on the first account was reached, so I created a new Cloudflare account and used its new API token and Account ID for the remaining work.
+Result: Cloudflare embeddings worked with the new account.
+
+Task 6: Configure the Colab notebook
+What I did: Uploaded the provided notebook to Google Colab, saved my own copy and added the Groq, Cloudflare and Pinecone connection details.
+Settings: Notebook=bscs26056_ICT_Lab13.ipynb; embedding model=@cf/baai/bge-large-en-v1.5.
+Problems and fixes: None.
+Result: The notebook was connected to the required services.
+
+Task 7: Upload PDF and create embeddings
+What I did: Uploaded the PDF, extracted its text, split it into chunks, created embeddings and stored them in Pinecone.
+Settings: chunk_size=500; chunk_overlap=50; index=bscs26056-chunk500.
+Problems and fixes: None.
+Result: The medium chunk setup was created. Number of chunks: [enter count from Colab].
+
+Task 8: Add system prompt
+What I did: Replaced the default reminder with my own system prompt and ran the notebook cell.
+Settings: System prompt:
+"You are a friendly, knowledgeable AI tutor specialized in explaining machine learning, deep learning, and artificial intelligence concepts.
+Your role: answer users’ questions accurately, provide clear examples, and help them differentiate related terms (e.g., ML vs. AI).
+Constraints: keep explanations concise (≤200 words), avoid excessive jargon, use plain language, and do not format with markdown.
+Style: approachable and supportive, with a tone of an experienced educator who encourages curiosity and deeper exploration."
+Problems and fixes: None.
+Result: The chatbot followed the instructions in my system prompt.
+
+Task 9: Create three chunk setups
+What I did: Changed the chunk size and overlap, created a separate Pinecone index for each setup and stored the embeddings.
+Settings:
+A: chunk_size=200; overlap=20; index=bscs26056-chunk200.
+B: chunk_size=500; overlap=50; index=bscs26056-chunk500.
+C: chunk_size=1000; overlap=100; index=bscs26056-chunk1000.
+Embedding model=@cf/baai/bge-large-en-v1.5.
+Problems and fixes: The first Cloudflare account reached its API limit. I used the new account credentials for the remaining setups.
+Result: All three chunk setups were created. Chunk counts: [add counts from Colab].
+
+Task 10: Test the three indexes
+What I did: Asked the same question, “How is machine learning different from AI?”, using all three setups and compared the chatbot responses.
+Settings: A=200/20; B=500/50; C=1000/100. The chunk values recorded for the three answers were 3288, 1253 and 638 respectively.
+Problems and fixes: None.
+Result: Answer 3 was the best because it clearly explained that AI is the broader field and machine learning is a part of AI. Answers 1 and 2 mainly contained system-prompt instructions instead of answering the question. None of the setups said it could not find the answer.
+
+Task 11: Clean the notebook
+What I did: Replaced the real API credentials with placeholders and checked that no keys were visible in the notebook.
+Settings: Used placeholders for the Groq, Cloudflare and Pinecone credentials.
+Problems and fixes: None.
+Result: The notebook was ready to share without exposing API keys.
+
+Task 12: Prepare the log file
+What I did: Recorded the work completed, settings used, problems and results in this file.
+Settings: bscs26056_ICT_log.txt.
+Problems and fixes: None.
+Result: The lab work was documented.
+
+Task 13: Upload files to GitHub
+What I did: Prepared the notebook, report PDF and log file for the project repository.
+Settings: Repository=bscs26056_ICT_project; files=bscs26056_ICT_Lab13.ipynb, bscs26056_ICT_Lab13_Report.pdf and bscs26056_ICT_log.txt.
+Problems and fixes: None.
+Result: All files were successfully uploaded to the GitHub repo.
