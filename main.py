@@ -3,8 +3,7 @@ import os
 import requests
 from dotenv import load_dotenv
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, RedirectResponse
 from groq import Groq
 from pinecone import Pinecone
 from pydantic import BaseModel
@@ -143,13 +142,13 @@ def chat(request: ChatRequest):
         history.append({"role": "assistant", "content": answer})
 
     return {"answer": answer}
+
+
 # ---------------------------------------------------------------
 # 6. Open the test page at http://127.0.0.1:8000
 # ---------------------------------------------------------------
 @app.get("/")
 def home():
-    return FileResponse("public/index.html")
-
-
-if os.path.isdir("public"):
-    app.mount("/", StaticFiles(directory="public", html=True), name="public")
+    if os.path.exists("public/index.html"):
+        return FileResponse("public/index.html")
+    return RedirectResponse(url="/index.html")
